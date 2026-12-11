@@ -93,7 +93,7 @@ class ImportacaoLotesViewSet(viewsets.ModelViewSet):
             return Response(
                 {
                     "mensagem": "Erro ao validar arquivo de lotes.",
-                    "detail": str(exc),
+                    "detail": "Erro interno ao validar o arquivo de lotes.",
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )
@@ -117,7 +117,7 @@ class ImportacaoLotesViewSet(viewsets.ModelViewSet):
             return Response(
                 {
                     "mensagem": "Erro ao fazer request para salvar os lotes no serviço de candidatos.",  # noqa: E501
-                    "detail": str(exc),
+                    "detail": "Não foi possível salvar os lotes no serviço de candidatos.",  # noqa: E501
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )

@@ -15,7 +15,11 @@ from importa_arquivos.models import ImportacaoArquivoVagas
 @pytest.fixture
 def api_client() -> Any:
     """Fixture para criar um cliente API de teste."""
-    return APIClient()
+    from django.contrib.auth.models import User
+
+    client = APIClient()
+    client.force_authenticate(user=User(username="testuser"))
+    return client
 
 
 @pytest.fixture
