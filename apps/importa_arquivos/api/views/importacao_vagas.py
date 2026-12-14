@@ -127,7 +127,10 @@ class ImportacaoArquivoVagasViewSet(viewsets.ModelViewSet):
         except TipoUEDesabilitadoError as exc:
             logger.error(f"Tipo UE desabilitado ao enviar dados | erro={exc}")
             return Response(
-                {"detail": str(exc), "code": "TIPO_UE_DESABILITADO"},
+                {
+                    "detail": "Tipo de UE desabilitado.",
+                    "code": "TIPO_UE_DESABILITADO",
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
         except ApiEscolhasError as exc:

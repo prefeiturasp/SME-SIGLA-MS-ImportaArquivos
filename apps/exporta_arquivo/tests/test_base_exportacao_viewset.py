@@ -40,7 +40,11 @@ def api_client() -> Any:
     """Cria client de API para testes."""
     from rest_framework.test import APIClient
 
-    return APIClient()
+    from django.contrib.auth.models import User
+
+    client = APIClient()
+    client.force_authenticate(user=User(username="testuser"))
+    return client
 
 
 @pytest.fixture

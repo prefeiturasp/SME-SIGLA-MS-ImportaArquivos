@@ -295,3 +295,23 @@ pids
 .yarn/install-state.gz
 .pnp.* 
 importacoes/
+
+# Segurança / segredos / dados locais
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+service-account*.json
+*.sql
+*.dump
+*.rdb
+uploads/
+exportacoes/
+.claude/settings.local.json
+CLAUDE.local.md

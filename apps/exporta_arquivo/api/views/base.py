@@ -201,7 +201,7 @@ class BaseExportacaoViewSet(viewsets.ModelViewSet):
             return Response(
                 {
                     "mensagem": "Erro interno ao gerar exportação.",
-                    "detail": str(exc),
+                    "detail": "Ocorreu um erro interno ao gerar a exportação.",
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
