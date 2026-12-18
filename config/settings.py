@@ -5,6 +5,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
+from celery.schedules import crontab
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -535,10 +536,10 @@ CELERY_TASK_TIME_LIMIT = int(os.environ.get("CELERY_TASK_TIME_LIMIT", 360))
 # Fila dedicada no Redis compartilhado (outros MS usam a fila "celery")
 CELERY_TASK_DEFAULT_QUEUE = "importa_arquivos"
 
-_beat_minutes = int(os.environ.get("IMPORTACAO_ESCOLHAS_BEAT_MINUTES", "1"))
 CELERY_BEAT_SCHEDULE = {
     "enfileirar-importacao-escolhas": {
         "task": "importa_arquivos.tasks.enfileirar_importacoes_escolhas",
-        "schedule": timedelta(minutes=_beat_minutes),
+        # 1x ao dia às 08:00 (America/Sao_Paulo via CELERY_TIMEZONE)
+        "schedule": crontab(hour=8, minute=0),
     },
 }
